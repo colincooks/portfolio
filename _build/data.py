@@ -53,7 +53,7 @@ EDUCATION = [
 
 PHOTOS_WORK = ["photos/photos-img-0161.jpg", "photos/photos-img-2950.jpg", "photos/photos-dsc5439.jpg"]
 PHOTOS_OUTSIDE = ["photos/photos-1t9a8894.jpg", "photos/photos-dsc-0261.jpg", "photos/photos-img-0227.jpg"]
-HEADSHOT = "photos/photos-o-byrne-brandon-515-1107-retouched.jpg"
+HEADSHOT = "photos/headshot-f26.jpg"
 EDU_PHOTO = "photos/photos-240afeda-68e7-4f53-99b9-4e45037fc76c.jpg"
 
 CATEGORIES = [
