@@ -95,7 +95,7 @@ proj("personal-projects", "coaster-project", "Coaster Project", "2024", [
 
 proj("personal-projects", "stainless-business-cards", "Stainless Business Cards", "2024", [
     "As an attempt to stand out at career fairs, I made stainless steel business cards to hand out. I used a surface grinder on both sides and then used CerMark Laser Marking Aerosol and our laser cutter to mark the steel.",
-],[("section", "Finished cards"), "business-cards/buis-card-img-0014.jpg", "business-cards/buis-card-img-0734.jpg", "business-cards/buis-card-img-0773.jpg", ("video", "business-card"),
+],[("section", "Finished cards"), "business-cards/buis-card-img-0773.jpg", "business-cards/buis-card-img-0014.jpg", "business-cards/buis-card-img-0734.jpg", ("video", "business-card"),
     ("section", "Laser marking layout"), "business-cards/buis-card-buiscardcolinboth.jpg"])
 
 proj("personal-projects", "world-cup", "World Cup", "2024", [
