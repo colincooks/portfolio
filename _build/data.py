@@ -90,7 +90,7 @@ proj("personal-projects", "chess-pawn", "Chess Pawn", "2024", [
 
 proj("personal-projects", "coaster-project", "Coaster Project", "2024", [
     "For my first project on a CNC mill, I made a multi-layered coaster from HDPE on our HAAS CM-1. This involved CAD, CAM, and CNC operation!",
-],[("section", "Finished coaster"), "coaster/coaster-img-0733.jpg", "coaster/coaster-img-0749.jpg", "coaster/coaster-img-0750.jpg",
+],[("section", "Finished coaster"), "coaster/coaster-cover-iso.jpg", "coaster/coaster-img-0750.jpg", "coaster/coaster-img-0749.jpg", "coaster/coaster-img-0733.jpg",
     ("section", "CAD and CAM"), "coaster/coaster-coastercad.jpg", "coaster/coaster-coastercam.jpg"])
 
 proj("personal-projects", "stainless-business-cards", "Stainless Business Cards", "2024", [
