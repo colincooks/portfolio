@@ -74,10 +74,10 @@ CATEGORIES = [
 
 # Quick facts shown at the top of each project page: (label, value)
 FACTS = {
-    "me-345-teeganizer": [("Course", "ME 345: Automation & Manufacturing Methods"), ("Team", "6 students"),
+    "me-345-teeganizer": [("Course", "ME 345: Automation & Manufacturing Methods"),
         ("Tools", "Fusion 360 CAD/CAM, Haas CNC mills, robot arms, BUMES (CIM), AGV conveyor"),
         ("Outcome", "4 of 4 parts made and assembled automatically, 100% yield")],
-    "me-460-senior-design": [("Course", "ME 460: Senior Design Capstone"), ("Team", "Group project"),
+    "me-460-senior-design": [("Course", "ME 460: Senior Design Capstone"),
         ("Tools", "SolidWorks, Fusion 360, MATLAB, CNC machining, 80/20 framing"), ("Status", "In progress")],
     "custom-putter": [("Type", "Personal project"), ("Team", "Solo"),
         ("Tools", "SolidWorks, Fusion 360 CAM, 3D printing, HAAS CNC mill, band saw, fly cutter on an angled vise"),
@@ -90,17 +90,17 @@ FACTS = {
     "lab-upkeep": [("Type", "EPIC lab job"), ("Team", "Solo"), ("Tools", "HAAS CNC mill, cold saw, vinyl cutter"), ("Outcome", "Ongoing ownership of shop equipment")],
     "blow-gun-hooks": [("Type", "EPIC lab job"), ("Team", "Solo, reviewed with my manager"), ("Tools", "CAD, water jet, deburring"), ("Outcome", "Installed on every manual mill in the lab")],
     "wire-edm-manual": [("Type", "EPIC lab job"), ("Team", "Solo"), ("Tools", "Wire EDM"), ("Status", "In progress: first draft done")],
-    "tic-tac-toe-35-dof": [("Course", "ME 360: Electromechanical Design (final project)"), ("Team", "Group project"),
+    "tic-tac-toe-35-dof": [("Course", "ME 360: Electromechanical Design (final project)"),
         ("Tools", "SolidWorks, 3D printing, laser cutter, water jet, surface grinder, Arduino, MKS Base 1.0, electromagnet"), ("Outcome", "Working 3.5 DOF game-playing machine")],
-    "jerk-control-cart": [("Course", "ME 360: Electromechanical Design"), ("Team", "Group project"),
+    "jerk-control-cart": [("Course", "ME 360: Electromechanical Design"),
         ("Tools", "SolidWorks Motion Analysis, laser cutter, 3D printing, closed-loop motor control"), ("Outcome", "Stable run after redesigning the wheels")],
     "me-358-lab-project": [("Course", "ME 358: Manufacturing Processes"), ("Built", "Over the semester in lab sections"),
         ("Tools", "CNC mill and lathe, manual mill and lathe, injection molder, laser cutter, drill press")],
-    "project-title-6": [("Course", "EK 210: Introduction to Engineering Design"), ("Team", "Group project"),
+    "project-title-6": [("Course", "EK 210: Introduction to Engineering Design"),
         ("Tools", "SolidWorks, CorelDRAW, laser-cut acrylic, Arduino, IR sensors, motors"), ("Outcome", "70% hygiene effectiveness; met all targets except scrap-rate cost")],
     "project-title-1": [("Course", "EK 131"), ("Tools", "Onshape, TinkerCad, Arduino IDE, LCD, temperature sensor"), ("Outcome", "Working wall or desk monitor with alarm")],
-    "project-title-5": [("Course", "EK 122"), ("Team", "3 students"), ("Tools", "MATLAB Regression Learner"), ("Outcome", "Showed how a model can amplify bias in crime data")],
-    "project-title-4": [("Type", "High school, senior year"), ("Team", "2 students")],
+    "project-title-5": [("Course", "EK 122"), ("Tools", "MATLAB Regression Learner"), ("Outcome", "Showed how a model can amplify bias in crime data")],
+    "project-title-4": [("Type", "High school, senior year")],
     "project-title-2": [("Type", "High school, junior year"), ("Team", "Solo")],
     "the-land-skis": [("Type", "High school, sophomore year"), ("Team", "Solo")],
 }
@@ -165,7 +165,7 @@ proj("epic-projects", "lab-upkeep", "Lab Upkeep & Improvements", "2024 – Prese
     ("section", "Vinyl numbering on the HAAS mills"), "vinyl/vinyl-img-0737.jpg", "vinyl/vinyl-img-0735.jpg", "vinyl/vinyl-img-0736.jpg"])
 
 proj("university-projects", "me-345-teeganizer", "Teeganizer: Automated Manufacturing Cell", "2026", [
-    "For ME 345: Automation & Manufacturing Methods, our team of six designed a product and then manufactured and assembled it fully automatically on BU's Automated Device Manufacturing Lab (ADML) line: two Haas CNC mills, three robot arms, a conveyor with AGVs, and an assembly vise, all orchestrated through BUMES scripts.",
+    "For ME 345: Automation & Manufacturing Methods, our team designed a product and then manufactured and assembled it fully automatically on BU's Automated Device Manufacturing Lab (ADML) line: two Haas CNC mills, three robot arms, a conveyor with AGVs, and an assembly vise, all orchestrated through BUMES scripts.",
     "Our product is the Teeganizer, a pocket golf tee holder: a machined HDPE body with two tee slots, a finger groove and a string hole, and a clear polycarbonate lid that snaps onto three pins. Every feature was driven by the line: both parts share the 1.5 x 3 in. stock footprint so they can be clamped flat and machined from the top in a single setup, and the robot only has to lower the lid straight down onto the pins.",
     "The hardest problem was tolerance. Four robot placements at ±0.009 in. stack up to about 0.018 in. (RSS) of misalignment, but a pin clearance large enough to absorb that lets the lid fall out. We kept a tight 0.010 in. clearance for retention and added 0.02 in. chamfers on both the pin tops and the hole edges, giving 0.04 in. of radial lead-in so an off-center lid gets guided onto the pins.",
     "On the line, two mills each machine complete sets in parallel (body then lid), AGVs carry the parts to a third robot that presses the lids on, and empty pallets are routed back for reuse. We built CAM for both parts in Fusion, wrote the CIM scripts with pseudo-resource signals to coordinate four scripts sharing one assembly robot, then built CIM tables, routing diagrams, WIP/scheduling tables, and a cost model from the exported run data.",
@@ -184,7 +184,7 @@ proj("university-projects", "me-345-teeganizer", "Teeganizer: Automated Manufact
     ("img", "me345/cim-cayenne.jpg", "CIM table, Cayenne line"), ("img", "me345/cim-edie.jpg", "CIM table, Paprika line")],
     doc=("assets/docs/teeganizer-final-report.pdf", "Read the full final report (PDF)"),
     stats=[("100%", "assembly and functional yield"), ("26.6 / hr", "theoretical max throughput"), ("$4.23", "manufacturing cost per unit"), ("46.6%", "manufacturing cycle effectiveness")],
-    sub="ME 345 · Team of 6 · Design, CAM, robotics, CIM, scheduling", featured=True)
+    sub="ME 345 · Design, CAM, robotics, CIM, scheduling", featured=True)
 
 proj("university-projects", "me-460-senior-design", "Senior Design: Optimizing Putter Heads", "Ongoing", [
     "My senior design capstone (ME 460) brings my custom putter work into a controlled experiment: how do putter face material and face milling geometry change how the ball comes off the face?",
