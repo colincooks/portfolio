@@ -1,0 +1,197 @@
+"""Builds the static site from data.py. Run from the repo root: python3 _build/build.py"""
+import html, os, sys, json
+sys.path.insert(0, os.path.dirname(__file__))
+from data import *
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e = html.escape
+CATNAME = {c[0]: c[1] for c in CATEGORIES}
+
+
+def media_html(m, pre, i):
+    if isinstance(m, str):
+        return (f'<figure class="g-item"><a href="{pre}assets/img/{m}" data-lb="{i}">'
+                f'<img src="{pre}assets/img/{m}" loading="lazy" alt=""></a></figure>')
+    kind = m[0]
+    if kind == "wix":
+        u = WIX.format(m[1])
+        return f'<figure class="g-item"><a href="{u}" data-lb="{i}"><img src="{u}" loading="lazy" alt=""></a></figure>'
+    if kind == "video":
+        v = f"{pre}assets/video/{m[1]}"
+        return (f'<figure class="g-item"><video src="{v}.mp4" poster="{v}.jpg" controls muted loop playsinline '
+                f'preload="none"></video></figure>')
+    if kind == "wixvideo":
+        return (f'<figure class="g-item"><video src="{WIXV.format(m[1])}" poster="{WIX.format(m[2])}" controls muted '
+                f'loop playsinline preload="none"></video></figure>')
+
+
+def cover(p, pre):
+    for m in p["media"]:
+        if isinstance(m, str):
+            return f"{pre}assets/img/{m}"
+        if m[0] == "wix":
+            return WIX.format(m[1])
+        if m[0] == "video":
+            return f"{pre}assets/video/{m[1]}.jpg"
+        if m[0] == "wixvideo":
+            return WIX.format(m[2])
+
+
+def page(title, body, pre, desc=None, active=""):
+    desc = desc or INTRO
+    t = f"{title} | {SITE['name']}" if title else f"{SITE['name']} | Mechanical Engineering Portfolio"
+    nav = "".join(
+        f'<a href="{pre}{h}"{" class=on" if active == k else ""}>{n}</a>'
+        for k, h, n in [("about", "#about", "About"), ("exp", "#experience", "Experience"),
+                        ("proj", "#projects", "Projects"), ("contact", "#contact", "Contact")])
+    nav = nav.replace(f'href="{pre}#', f'href="{pre}index.html#') if pre else nav
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t)}</title>
+<meta name="description" content="{e(desc[:300])}">
+<meta property="og:title" content="{e(t)}">
+<meta property="og:description" content="{e(desc[:300])}">
+<meta property="og:image" content="https://{SITE['domain']}/assets/img/{HEADSHOT}">
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="{pre}index.html"><span class="mark">CO</span>{e(SITE['name'])}</a>
+<nav>{nav}<a class="btn sm" href="{SITE["resume"]}" target="_blank" rel="noopener">Resume</a></nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+<span>© {e(SITE['full_name'])}</span>
+<span><a href="mailto:{SITE['email']}">{SITE['email']}</a></span>
+</div></footer>
+<div class="lb" hidden><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">‹</button><img alt=""><button class="lb-n" aria-label="Next">›</button></div>
+<script src="{pre}assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def card(p, pre):
+    return (f'<a class="card" data-cat="{p["cat"]}" href="{pre}portfolio-collections/{p["cat"]}/{p["slug"]}/">'
+            f'<div class="thumb"><img src="{cover(p, pre)}" loading="lazy" alt=""></div>'
+            f'<div class="meta"><span class="tag">{e(CATNAME[p["cat"]])}</span><span class="yr">{e(p["year"])}</span></div>'
+            f'<h3>{e(p["title"])}</h3></a>')
+
+
+def write(rel, content):
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def home():
+    pre = ""
+    exp = "".join(
+        f'<div class="job"><div class="when">{e(x["when"])}</div><div><h3>{e(x["role"])}</h3>'
+        f'<div class="org">{e(x["org"])}</div><p>{e(x["text"])}</p></div></div>' for x in EXPERIENCE)
+    edu = "".join(f'<div class="edu"><h3>{e(a)}</h3><div class="org">{e(b)}</div><div class="when">{e(c)}</div></div>'
+                  for a, b, c in EDUCATION)
+    chips = '<button class="chip on" data-f="all">All</button>' + "".join(
+        f'<button class="chip" data-f="{k}">{e(n)}</button>' for k, n, _ in CATEGORIES)
+    cards = "".join(card(p, pre) for p in PROJECTS)
+    strip = lambda L: "".join(f'<a href="assets/img/{x}" data-lb="{i}"><img src="assets/img/{x}" loading="lazy" alt=""></a>'
+                              for i, x in enumerate(L))
+    body = f"""
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow mono">{e(SITE['tagline'])}</p>
+    <h1>Hi, I'm Colin O'Byrne.</h1>
+    <p class="lead">{e(INTRO)}</p>
+    <div class="cta"><a class="btn" href="#projects">View projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <ul class="facts mono"><li>Design</li><li>CNC machining</li><li>CAD / CAM</li><li>Prototyping</li></ul>
+  </div>
+  <div class="portrait"><img src="assets/img/{HEADSHOT}" alt="Colin O'Byrne"></div>
+</div></section>
+
+<section id="about" class="sec"><div class="wrap two">
+  <div><p class="eyebrow mono">01 / About</p><h2>My path in mechanical engineering</h2></div>
+  <div class="prose">{''.join(f'<p>{e(x)}</p>' for x in ABOUT)}</div>
+</div></section>
+
+<section id="experience" class="sec alt"><div class="wrap">
+  <p class="eyebrow mono">02 / Experience</p><h2>Work experience</h2>
+  <div class="jobs">{exp}</div>
+  <div class="strip">{strip(PHOTOS_WORK)}</div>
+</div></section>
+
+<section id="projects" class="sec"><div class="wrap">
+  <p class="eyebrow mono">03 / Projects</p><h2>Projects</h2>
+  <div class="chips">{chips}</div>
+  <div class="grid">{cards}</div>
+</div></section>
+
+<section id="education" class="sec alt"><div class="wrap two">
+  <div><p class="eyebrow mono">04 / Education</p><h2>Education</h2>
+  <img class="edu-photo" src="assets/img/{EDU_PHOTO}" loading="lazy" alt=""></div>
+  <div class="edus">{edu}</div>
+</div></section>
+
+<section id="outside" class="sec"><div class="wrap">
+  <p class="eyebrow mono">05 / Outside of engineering</p><h2>Outside of engineering</h2>
+  <div class="strip">{strip(PHOTOS_OUTSIDE)}</div>
+</div></section>
+
+<section id="contact" class="sec dark"><div class="wrap two">
+  <div><p class="eyebrow mono">06 / Contact</p><h2>Get in touch</h2><p class="lead">Reach out about any opportunities or just to connect!</p></div>
+  <div class="contact">
+    <a class="row" href="mailto:{SITE['email']}"><span class="mono">Email</span>{SITE['email']}</a>
+    <a class="row" href="tel:{SITE['phone_href']}"><span class="mono">Phone</span>{e(SITE['phone'])}</a>
+    {f'<a class="row" href="{SITE["linkedin"]}" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>Profile</a>' if SITE['linkedin'] else ''}
+    <a class="row" href="{SITE['resume']}" target="_blank" rel="noopener"><span class="mono">Resume</span>Download PDF</a>
+  </div>
+</div></section>
+"""
+    write("index.html", page(None, body, pre, active=""))
+
+
+def category(cat, name, blurb):
+    pre = "../../"
+    ps = [p for p in PROJECTS if p["cat"] == cat]
+    body = f"""<section class="sec pagehead"><div class="wrap">
+<a class="back mono" href="{pre}index.html#projects">← All projects</a>
+<h1>{e(name)}</h1><p class="lead">{e(blurb)}</p>
+<div class="grid">{''.join(card(p, pre) for p in ps)}</div></div></section>"""
+    write(f"portfolio-collections/{cat}/index.html", page(name, body, pre, blurb))
+
+
+def project(p, prev, nxt):
+    pre = "../../../"
+    gal = "".join(media_html(m, pre, i) for i, m in enumerate(p["media"]))
+    def link(q, label):
+        if not q:
+            return "<span></span>"
+        return (f'<a class="pn" href="{pre}portfolio-collections/{q["cat"]}/{q["slug"]}/"><span class="mono">{label}</span>'
+                f'{e(q["title"])}</a>')
+    body = f"""<article class="sec pagehead"><div class="wrap">
+<a class="back mono" href="{pre}portfolio-collections/{p['cat']}/">← {e(CATNAME[p['cat']])}</a>
+<div class="phead"><h1>{e(p['title'])}</h1><span class="yr mono">{e(p['year'])}</span></div>
+<div class="prose narrow">{''.join(f'<p>{e(x)}</p>' for x in p['text'])}</div>
+<div class="gallery">{gal}</div>
+<nav class="pnav">{link(prev, '← Previous')}{link(nxt, 'Next →')}</nav>
+</div></article>"""
+    write(f"portfolio-collections/{p['cat']}/{p['slug']}/index.html", page(p["title"], body, pre, " ".join(p["text"])))
+
+
+if __name__ == "__main__":
+    home()
+    for c in CATEGORIES:
+        category(*c)
+        ps = [p for p in PROJECTS if p["cat"] == c[0]]
+        for i, p in enumerate(ps):
+            project(p, ps[i - 1] if i else None, ps[i + 1] if i + 1 < len(ps) else None)
+    write("portfolio/index.html", '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=../index.html#projects">')
+    print("built", len(PROJECTS), "projects")
