@@ -63,7 +63,7 @@ def page(title, body, pre, desc=None, active=""):
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="{pre}index.html"><span class="mark">CO</span>{e(SITE['name'])}</a>
-<nav>{nav}<a class="btn sm" href="{SITE["resume"]}" target="_blank" rel="noopener">Resume</a></nav>
+<nav>{nav}<a class="btn sm" href="{pre}{SITE["resume"]}" target="_blank" rel="noopener">Resume</a></nav>
 </div></header>
 <main>
 {body}

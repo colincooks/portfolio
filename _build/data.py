@@ -11,7 +11,7 @@ SITE = {
     "phone": "(925) 330-8207",
     "phone_href": "+19253308207",
     "linkedin": "https://www.linkedin.com/in/bcobyrne/",
-    "resume": "https://www.bcobyrne.com/_files/ugd/a7bc8e_2f6b43db9f7b4c33862fad88e39bcd86.pdf",
+    "resume": "assets/COB_Resume.pdf",
     "domain": "www.bcobyrne.com",
 }
 
