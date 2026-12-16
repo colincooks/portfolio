@@ -13,6 +13,7 @@ SITE = {
     "linkedin": "https://www.linkedin.com/in/bcobyrne/",
     "resume": "assets/COB_Resume.pdf",
     "domain": "www.bcobyrne.com",
+    "goatcounter": "bcobyrne",  # create this code at goatcounter.com
 }
 
 INTRO = ("I’m a senior Mechanical Engineering student at Boston University with a strong focus on "
@@ -28,24 +29,29 @@ ABOUT = [
 ]
 
 EXPERIENCE = [
-    {"role": "Mechanical Engineering Intern", "org": "Acushnet Company (Titleist)", "when": "Summer 2026",
-     "text": "I worked on the Aerodynamics team within Golf Ball R&D, where I invented a new testing process "
-             "using resin printing and post-processing. I ran a DOE across material, support profile, and "
-             "processing method, built a MATLAB script to quantify results, and filed a U.S. provisional "
-             "patent on the process."},
-    {"role": "Mechanical Engineering Intern", "org": "Acushnet Company (Titleist)", "when": "Summer 2025",
+    {"role": "Mechanical Engineering Intern", "org": "Acushnet Company (Titleist)", "when": "Jun – Aug 2026",
+     "text": "I worked on the Aerodynamics team within Golf Ball R&D, where I invented a new aerodynamic testing "
+             "process using resin printing and post-processing of golf balls. It reduced experimental tooling orders "
+             "by about 15%, shortened lead time by about 35%, and lowered per-test cost from about $68 to $0.52 for "
+             "reduced orders. I ran a DOE across resin material, support profile, and post-processing method, built "
+             "a MATLAB script to analyze the results, and filed a U.S. provisional patent application on the process."},
+    {"role": "Mechanical Engineering Intern", "org": "Acushnet Company (Titleist)", "when": "May – Aug 2025",
      "text": "I worked at the Engineering & Technology Center (ETC), designing and prototyping custom fixtures "
-             "and tooling for high-volume operations, including one that cut cycle time 20%. I also identified "
+             "and tooling for high-volume operations, including one that cut cycle time about 20% (7.5 to 6 hours per cycle). I also identified "
              "parts to convert from machining to 3D printing, cutting lead time from 6 weeks to 1 day and "
              "saving $50 per part."},
-    {"role": "Lab Assistant", "org": "BU Engineering Product Innovation Center (EPIC)", "when": "May 2024 – Present",
+    {"role": "Lab Assistant, Shop Floor", "org": "BU Engineering Product Innovation Center (EPIC)", "when": "May 2024 – Present",
      "text": "I train and support 150+ users each semester through the concept-to-prototype process, and I own "
              "EPIC's continuous improvement program, running root-cause analyses and implementing process "
-             "changes across our 15,000 sq ft facility. I also maintain our HAAS CNC mill."},
+             "changes across our 15,000 sq ft facility. I also maintain and manage one of our HAAS CNC mills: preventive "
+             "maintenance, tooling, and fixturing."},
+    {"role": "Mechanical Team Design & Manufacture Advisor + Flex Member", "org": "Terrier Motorsport (Formula SAE Electric)",
+     "when": "Jan 2025 – Present",
+     "text": "I advise the mechanical team on design and manufacturing for BU's Formula SAE Electric car, and help out wherever needed as a flex member."},
 ]
 
 EDUCATION = [
-    ("Boston University", "B.S. Mechanical Engineering", "September 2023 – Present"),
+    ("Boston University", "B.S. Mechanical Engineering · 3.65 GPA · Dean's List", "September 2023 – Expected May 2027"),
     ("The Athenian School", "High School", "Graduated May 2023"),
     ("Singapore American School (SAS)", "Middle School", ""),
     ("International School of Basel (ISB)", "Elementary School", ""),
@@ -65,9 +71,43 @@ CATEGORIES = [
 
 # media: "folder/file.jpg" = local image, ("video", "name") = local video, ("wix", id) = still on Wix,
 # ("wixvideo", id, poster_id) = video still on Wix
+
+# Quick facts shown at the top of each project page: (label, value)
+FACTS = {
+    "me-345-teeganizer": [("Course", "ME 345: Automation & Manufacturing Methods"), ("Team", "6 students"),
+        ("Tools", "Fusion 360 CAD/CAM, Haas CNC mills, robot arms, BUMES (CIM), AGV conveyor"),
+        ("Outcome", "4 of 4 parts made and assembled automatically, 100% yield")],
+    "me-460-senior-design": [("Course", "ME 460: Senior Design Capstone"), ("Team", "Group project"),
+        ("Tools", "SolidWorks, Fusion 360, MATLAB, CNC machining, 80/20 framing"), ("Status", "In progress")],
+    "custom-putter": [("Type", "Personal project"), ("Team", "Solo"),
+        ("Tools", "SolidWorks, Fusion 360 CAM, 3D printing, HAAS CNC mill, band saw, fly cutter on an angled vise"),
+        ("Status", "In progress: 3 CAM versions done, face designs underway")],
+    "chess-pawn": [("Type", "Personal project"), ("Team", "Solo"), ("Tools", "CNC ProtoTRAK lathe"), ("Outcome", "Finished pawn after several surface-finish iterations")],
+    "coaster-project": [("Type", "Personal project"), ("Team", "Solo"), ("Tools", "CAD, CAM, HAAS CM-1 CNC mill, HDPE"), ("Outcome", "My first CNC mill part")],
+    "stainless-business-cards": [("Type", "Personal project"), ("Team", "Solo"), ("Tools", "Surface grinder, CerMark laser marking, laser cutter"), ("Outcome", "Stainless cards I hand out at career fairs")],
+    "world-cup": [("Type", "Personal project"), ("Team", "Solo"), ("Tools", "Laser cutter with rotary attachment, CorelDRAW"), ("Outcome", "Engraved glass with the flags of the 4 countries I've lived in")],
+    "manual-mill-tool-chest": [("Type", "EPIC lab job"), ("Team", "Solo, with design reviews from my managers"), ("Tools", "Laser cutter"), ("Outcome", "Installed on all of EPIC's manual mills")],
+    "lab-upkeep": [("Type", "EPIC lab job"), ("Team", "Solo"), ("Tools", "HAAS CNC mill, cold saw, vinyl cutter"), ("Outcome", "Ongoing ownership of shop equipment")],
+    "blow-gun-hooks": [("Type", "EPIC lab job"), ("Team", "Solo, reviewed with my manager"), ("Tools", "CAD, water jet, deburring"), ("Outcome", "Installed on every manual mill in the lab")],
+    "wire-edm-manual": [("Type", "EPIC lab job"), ("Team", "Solo"), ("Tools", "Wire EDM"), ("Status", "In progress: first draft done")],
+    "tic-tac-toe-35-dof": [("Course", "ME 360: Electromechanical Design (final project)"), ("Team", "Group project"),
+        ("Tools", "SolidWorks, 3D printing, laser cutter, water jet, surface grinder, Arduino, MKS Base 1.0, electromagnet"), ("Outcome", "Working 3.5 DOF game-playing machine")],
+    "jerk-control-cart": [("Course", "ME 360: Electromechanical Design"), ("Team", "Group project"),
+        ("Tools", "SolidWorks Motion Analysis, laser cutter, 3D printing, closed-loop motor control"), ("Outcome", "Stable run after redesigning the wheels")],
+    "me-358-lab-project": [("Course", "ME 358: Manufacturing Processes"), ("Built", "Over the semester in lab sections"),
+        ("Tools", "CNC mill and lathe, manual mill and lathe, injection molder, laser cutter, drill press")],
+    "project-title-6": [("Course", "EK 210: Introduction to Engineering Design"), ("Team", "Group project"),
+        ("Tools", "SolidWorks, CorelDRAW, laser-cut acrylic, Arduino, IR sensors, motors"), ("Outcome", "70% hygiene effectiveness; met all targets except scrap-rate cost")],
+    "project-title-1": [("Course", "EK 131"), ("Tools", "Onshape, TinkerCad, Arduino IDE, LCD, temperature sensor"), ("Outcome", "Working wall or desk monitor with alarm")],
+    "project-title-5": [("Course", "EK 122"), ("Team", "3 students"), ("Tools", "MATLAB Regression Learner"), ("Outcome", "Showed how a model can amplify bias in crime data")],
+    "project-title-4": [("Type", "High school, senior year"), ("Team", "2 students")],
+    "project-title-2": [("Type", "High school, junior year"), ("Team", "Solo")],
+    "the-land-skis": [("Type", "High school, sophomore year"), ("Team", "Solo")],
+}
+
 P = []
 def proj(cat, slug, title, year, text, media, doc=None, stats=None, sub=None, featured=False):
-    P.append({"cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media, "doc": doc,
+    P.append({"facts": FACTS.get(slug), "cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media, "doc": doc,
               "stats": stats, "sub": sub, "featured": featured})
 
 proj("personal-projects", "custom-putter", "Custom Putter", "Ongoing", [
@@ -106,14 +146,6 @@ proj("epic-projects", "manual-mill-tool-chest", "Manual Mill Tool Chest", "2024"
     "I was tasked with creating a tool chest system for the manual mills in EPIC that would standardize the organization and access to the different tooling. I designed initial prototypes and had design reviews with my managers, finalizing and implementing the design here on all our manual mills. I used a laser cutter to create the system.",
 ], ["tool-chest/tool-box-img-0743.jpg", "tool-chest/tool-box-toolsorttop.jpg", "tool-chest/tool-box-hammercorell.jpg"])
 
-proj("epic-projects", "cnc-mill-maintenance", "CNC Mill Maintenance", "2025", [
-    "As a second year lab assistant I got selected to do upkeep and maintenance on one of our HAAS CNC Mills. This includes keeping the coolant levels & concentration correct, the gridded fixture plate healthy, the tool box for the mill organized and complete, all the tool holders and bits operational, and general cleanliness of the space.",
-], ["cnc-mill/haas-img-0767.jpg", "cnc-mill/haas-img-0766-2.jpg", "cnc-mill/haas-img-0768.jpg"])
-
-proj("epic-projects", "cold-saw-maintenance", "Cold Saw Maintenance", "2024", [
-    "For my first year as a lab assistant, I was assigned to do upkeep and maintenance on our cold saw. This included maintenance of the coolant level & concentration, saw blades, and the coolant pump system.",
-], ["cold-saw/cold-saw-img-0738.jpg"])
-
 proj("epic-projects", "blow-gun-hooks", "Blow Gun Hooks", "2025", [
     "After training someone on a manual mill during work, I realized that I needed to solve the problem of hooking our blow guns on the edge of the worktable. To solve this I designed, reviewed with my manager, and implemented these hooks on every manual mill in our lab. I used a water jet to cut the material and deburred all the pieces to ensure safety for the users in our space.",
 ],[("section", "Installed hooks"), "blow-gun-hooks/air-holder-img-0004.jpg", "blow-gun-hooks/air-holder-img-0003.jpg",
@@ -123,9 +155,14 @@ proj("epic-projects", "wire-edm-manual", "Wire EDM Manual", "Ongoing", [
     "The most expensive machine we have at EPIC is the least used. This is because a wire EDM is more intimidating than a lot of our other machines, and it is not commonly used in school projects. I took on a project at work to try and make it less intimidating by creating a manual for making a circular cut and line cut. This project is still in progress but you can see the first draft of the manual below... more coming soon!",
 ], ["wire-edm/wire-img-0739.jpg", "wire-edm/wire-img-0740.jpg", "wire-edm/wire-wire-edm-manual.jpg"])
 
-proj("epic-projects", "vinyl-numbering-on-haass", "Vinyl Numbering on HAAS's", "2024", [
-    "We have 5 HAAS CNC Mills in our lab. To help distinguish them, I was tasked with using our vinyl cutter to number them.",
-], ["vinyl/vinyl-img-0737.jpg", "vinyl/vinyl-img-0735.jpg", "vinyl/vinyl-img-0736.jpg"])
+proj("epic-projects", "lab-upkeep", "Lab Upkeep & Improvements", "2024 – Present", [
+    "Alongside training users, lab assistants at EPIC each own a piece of the shop. These are the machines and fixes I've been responsible for.",
+    "CNC mill maintenance (2025): as a second year lab assistant I got selected to do upkeep and maintenance on one of our HAAS CNC Mills. This includes keeping the coolant levels & concentration correct, the gridded fixture plate healthy, the tool box for the mill organized and complete, all the tool holders and bits operational, and general cleanliness of the space.",
+    "Cold saw maintenance (2024): for my first year as a lab assistant, I was assigned to do upkeep and maintenance on our cold saw. This included maintenance of the coolant level & concentration, saw blades, and the coolant pump system.",
+    "Vinyl numbering on the HAAS mills (2024): we have 5 HAAS CNC Mills in our lab. To help distinguish them, I was tasked with using our vinyl cutter to number them.",
+], [("section", "HAAS CNC mill maintenance"), "cnc-mill/haas-img-0767.jpg", "cnc-mill/haas-img-0766-2.jpg", "cnc-mill/haas-img-0768.jpg",
+    ("section", "Cold saw maintenance"), "cold-saw/cold-saw-img-0738.jpg",
+    ("section", "Vinyl numbering on the HAAS mills"), "vinyl/vinyl-img-0737.jpg", "vinyl/vinyl-img-0735.jpg", "vinyl/vinyl-img-0736.jpg"])
 
 proj("university-projects", "me-345-teeganizer", "Teeganizer: Automated Manufacturing Cell", "2026", [
     "For ME 345: Automation & Manufacturing Methods, our team of six designed a product and then manufactured and assembled it fully automatically on BU's Automated Device Manufacturing Lab (ADML) line: two Haas CNC mills, three robot arms, a conveyor with AGVs, and an assembly vise, all orchestrated through BUMES scripts.",
