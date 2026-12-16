@@ -229,7 +229,11 @@ proj("university-projects", "project-title-1", "Temperature Sensor", "2024", [
 
 proj("university-projects", "project-title-5", "MATLAB Regression Learner Project", "2023", [
     "The problem that I am trying to address is what Ngozi Okidegbe looked at in her research at Boston University. I am looking at how race plays a factor in machine learning making an inherently racist algorithm when applied to mass data from Los Angeles’ crime reports since 2020. This will help the government in their policies about the courts using machine learning and algorithms in their courts to make ‘more informed’ decisions. So I will not be running an algorithm to help people, but rather an algorithm to show how it can easily emphasize things like discrimination within a system.",
-], ["matlab/page-1.jpg", "matlab/page-2.jpg", "matlab/page-3.jpg", "matlab/page-4.jpg", "matlab/page-5.jpg", "matlab/page-6.jpg"],
+], [("section", "Results"), ("img", "matlab/graph-age.jpg", "Average victim age by victim descent"),
+    ("img", "matlab/graph-weapon.jpg", "Average weapon code by victim descent"),
+    ("img", "matlab/pred-1.jpg", "Regression Learner predictions, model 1"), ("img", "matlab/pred-2.jpg", "Regression Learner predictions, model 2.1"),
+    ("img", "matlab/pred-3.jpg", "Regression Learner predictions, model 2.1 (victim age)"),
+    ("section", "Report pages"), "matlab/page-1.jpg", "matlab/page-2.jpg", "matlab/page-3.jpg", "matlab/page-4.jpg", "matlab/page-5.jpg", "matlab/page-6.jpg"],
     doc=("assets/docs/matlab-regression-report.pdf", "Read the full deliverable (PDF)"))
 
 proj("high-school-projects", "project-title-4", "The Can Smasher", "2023", [

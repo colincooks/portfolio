@@ -8,7 +8,7 @@ e = html.escape
 CATNAME = {c[0]: c[1] for c in CATEGORIES}
 
 
-FLAT = ("drawing", "annotated", "routing", "cim-", "layout", "cad", "cam", "corell", "screenshot", "page-", "manual", "layout", "make", "photo.jpg", "handscrubber", "page-0001")
+FLAT = ("graph-", "pred-", "drawing", "annotated", "routing", "cim-", "layout", "cad", "cam", "corell", "screenshot", "page-", "manual", "layout", "make", "photo.jpg", "handscrubber", "page-0001")
 
 
 from PIL import Image, ImageOps
