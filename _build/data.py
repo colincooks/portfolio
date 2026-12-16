@@ -138,7 +138,7 @@ proj("university-projects", "me-345-teeganizer", "Teeganizer: Automated Manufact
     ("section", "Automated production run"), ("video", "teeganizer-run"), ("img", "me345/adml-layout.jpg", "ADML layout and order of operations for both lines"),
     ("section", "Design for automated assembly"), ("img", "me345/assembly-cad.jpg", "Final assembly: HDPE body and polycarbonate lid"), ("img", "me345/body-annotated.jpg", "Body: pins, slots, finger groove, string hole"),
     ("img", "me345/lid-annotated.jpg", "Lid: chamfered pin holes"), ("img", "me345/design-1-sliding-lid.jpg", "Design 1: sliding lid, dropped because the thin lid could not be clamped"),
-    ("section", "CAM and machining"), ("video", "teeganizer-body-cam"), ("video", "teeganizer-lid-cam"),
+    ("section", "CAM and machining"),
     ("img", "me345/cam-body-01.jpg", "Body 1: face pin tops"), ("img", "me345/cam-body-02.jpg", "Body 2: rough around pins"), ("img", "me345/cam-body-03.jpg", "Body 3: rough around pins"),
     ("img", "me345/cam-body-04.jpg", "Body 4: contour pins"), ("img", "me345/cam-body-05.jpg", "Body 5: pocket finger groove"), ("img", "me345/cam-body-06.jpg", "Body 6: finish groove"),
     ("img", "me345/cam-body-07.jpg", "Body 7: rough tee slots (1/4 in.)"), ("img", "me345/cam-body-08.jpg", "Body 8: finish slots"), ("img", "me345/cam-body-09.jpg", "Body 9: drill string hole"),
