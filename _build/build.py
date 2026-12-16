@@ -8,25 +8,58 @@ e = html.escape
 CATNAME = {c[0]: c[1] for c in CATEGORIES}
 
 
-def media_html(m, pre, i):
+FLAT = ("cad", "cam", "corell", "screenshot", "page-", "manual", "layout", "make", "photo.jpg", "handscrubber", "page-0001")
+
+
+def img_tile(m, pre):
     if isinstance(m, str):
-        return (f'<figure class="g-item"><a href="{pre}assets/img/{m}" data-lb="{i}">'
-                f'<img src="{pre}assets/img/{m}" loading="lazy" alt=""></a></figure>')
-    kind = m[0]
-    if kind == "wix":
+        u = f"{pre}assets/img/{m}"
+    else:
         u = WIX.format(m[1])
-        return f'<figure class="g-item"><a href="{u}" data-lb="{i}"><img src="{u}" loading="lazy" alt=""></a></figure>'
-    if kind == "video":
+    fit = " fit" if any(k in u.lower() for k in FLAT) else ""
+    return f'<a class="tile{fit}" href="{u}" data-lb><img src="{u}" loading="lazy" alt=""></a>'
+
+
+def vid_tile(m, pre):
+    if m[0] == "video":
         v = f"{pre}assets/video/{m[1]}"
-        return (f'<figure class="g-item"><video src="{v}.mp4" poster="{v}.jpg" controls muted loop playsinline '
-                f'preload="none"></video></figure>')
-    if kind == "wixvideo":
-        return (f'<figure class="g-item"><video src="{WIXV.format(m[1])}" poster="{WIX.format(m[2])}" controls muted '
-                f'loop playsinline preload="none"></video></figure>')
+        src, poster = v + ".mp4", v + ".jpg"
+    else:
+        src, poster = WIXV.format(m[1]), WIX.format(m[2])
+    return f'<div class="vtile"><video src="{src}" poster="{poster}" controls muted loop playsinline preload="none"></video></div>'
+
+
+def gallery(media, pre):
+    secs, cur = [], [None, []]
+    for m in media:
+        if isinstance(m, tuple) and m[0] == "section":
+            if cur[1] or cur[0]:
+                secs.append(cur)
+            cur = [m[1], []]
+        else:
+            cur[1].append(m)
+    secs.append(cur)
+    out = []
+    for title, items in secs:
+        vids = [m for m in items if isinstance(m, tuple) and m[0] in ("video", "wixvideo")]
+        imgs = [m for m in items if m not in vids]
+        h = f'<h2 class="gs-h">{e(title)}</h2>' if title else ""
+        v = f'<div class="vgrid">{"".join(vid_tile(m, pre) for m in vids)}</div>' if vids else ""
+        cls = "igrid one" if len(imgs) == 1 and not vids and len(secs) == 1 else "igrid"
+        i = f'<div class="{cls}">{"".join(img_tile(m, pre) for m in imgs)}</div>' if imgs else ""
+        out.append(f'<section class="gsec">{h}{v}{i}</section>')
+    nav = ""
+    if sum(1 for t, _ in secs if t) > 2:
+        nav = '<nav class="gs-nav mono">' + "".join(
+            f'<a href="#s{n}">{e(t)}</a>' for n, (t, _) in enumerate(secs) if t) + "</nav>"
+        out = [o.replace('<section class="gsec">', f'<section class="gsec" id="s{n}">', 1) for n, o in enumerate(out)]
+    return nav + '<div class="gallery2">' + "".join(out) + "</div>"
 
 
 def cover(p, pre):
     for m in p["media"]:
+        if isinstance(m, tuple) and m[0] == "section":
+            continue
         if isinstance(m, str):
             return f"{pre}assets/img/{m}"
         if m[0] == "wix":
@@ -170,7 +203,7 @@ def category(cat, name, blurb):
 
 def project(p, prev, nxt):
     pre = "../../../"
-    gal = "".join(media_html(m, pre, i) for i, m in enumerate(p["media"]))
+    gal = gallery(p["media"], pre)
     def link(q, label):
         if not q:
             return "<span></span>"
@@ -181,7 +214,7 @@ def project(p, prev, nxt):
 <div class="phead"><h1>{e(p['title'])}</h1><span class="yr mono">{e(p['year'])}</span></div>
 <div class="prose narrow">{''.join(f'<p>{e(x)}</p>' for x in p['text'])}</div>
 {f'<a class="btn ghost doc" href="{pre}{p["doc"][0]}" target="_blank" rel="noopener">{e(p["doc"][1])}</a>' if p.get("doc") else ''}
-<div class="gallery">{gal}</div>
+{gal}
 <nav class="pnav">{link(prev, '← Previous')}{link(nxt, 'Next →')}</nav>
 </div></article>"""
     write(f"portfolio-collections/{p['cat']}/{p['slug']}/index.html", page(p["title"], body, pre, " ".join(p["text"])))

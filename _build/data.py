@@ -74,19 +74,14 @@ proj("personal-projects", "custom-putter", "Custom Putter", "Ongoing", [
     "I started with research on different aspects of a putter: toe flow, offset, neck, loft, lie. After deciding on starting points, I got into the CAD and 3D printing for different variations, finalized a first prototype. From there I worked on dialing in the CAM for the first prototype, taking me 3 versions to get it to where I wanted. Some of the changes I made were optimizing machining time, eliminating machining lines, and experimenting with step down and tool type for the back side slope.",
     "Now I am working on different face designs, chopping the base with a band saw and using custom fly cutter setups on an angled vice. You can see my first iteration below.",
     "I can't wait to weld on the hosel and test out my self made putter once the snow melts!",
-], ["custom-putter/putt-a3-img-0764.jpg", "custom-putter/putt-a1-putta1cad.jpg", "custom-putter/putt-a1-putta1smallcadfront.jpg",
-    "custom-putter/putt-a1-putta1smallcadback.jpg", "custom-putter/putt-a1-img-0755.jpg", "custom-putter/putt-a1-img-0759.jpg",
-    "custom-putter/putt-a1-putterv1cam.jpg", "custom-putter/putt-a1-img-4313.jpg", "custom-putter/putt-a1-img-0374.jpg",
-    "custom-putter/putt-a1-img-0757.jpg", "custom-putter/putt-a1-img-0758.jpg",
-    "custom-putter/putt-a2-putterv2cam.jpg", "custom-putter/putt-a2-img-0416.jpg", "custom-putter/putt-a2-img-0417.jpg",
-    "custom-putter/putt-a2-img-0760.jpg", "custom-putter/putt-a2-img-0761.jpg",
-    "custom-putter/putt-a3-putterv3cam.jpg", "custom-putter/putt-a3-img-0475.jpg", "custom-putter/putt-a3-img-0476.jpg",
-    "custom-putter/putt-a3-img-0477.jpg", "custom-putter/putt-a3-img-0763.jpg",
-    "custom-putter/putt-facing-setups-img-0778.jpg", "custom-putter/putt-facing-setups-img-0781.jpg",
-    ("video", "putter-surfacing-1"), ("video", "putter-surfacing-2"),
-    "custom-putter/putt-surface-img-0408.jpg", "custom-putter/putt-surface-img-0418.jpg", "custom-putter/putt-surface-img-0419.jpg",
-    "custom-putter/putt-surface-img-0422.jpg", "custom-putter/putt-surface-img-0762.jpg",
-    "custom-putter/putt-face-img-0791.jpg", "custom-putter/putt-face-img-0795.jpg"])
+],[
+    ("section", "Where it stands"), "custom-putter/putt-a3-img-0764.jpg", "custom-putter/putt-face-img-0791.jpg", "custom-putter/putt-face-img-0795.jpg", "custom-putter/putt-surface-img-0762.jpg",
+    ("section", "Design: CAD and 3D-printed prototypes"), "custom-putter/putt-a1-putta1cad.jpg", "custom-putter/putt-a1-putta1smallcadfront.jpg", "custom-putter/putt-a1-putta1smallcadback.jpg", "custom-putter/putt-a1-img-0755.jpg", "custom-putter/putt-a1-img-0759.jpg",
+    ("section", "CAM version 1"), "custom-putter/putt-a1-putterv1cam.jpg", "custom-putter/putt-a1-img-4313.jpg", "custom-putter/putt-a1-img-0374.jpg", "custom-putter/putt-a1-img-0757.jpg", "custom-putter/putt-a1-img-0758.jpg",
+    ("section", "CAM version 2"), "custom-putter/putt-a2-putterv2cam.jpg", "custom-putter/putt-a2-img-0416.jpg", "custom-putter/putt-a2-img-0417.jpg", "custom-putter/putt-a2-img-0760.jpg", "custom-putter/putt-a2-img-0761.jpg",
+    ("section", "CAM version 3"), "custom-putter/putt-a3-putterv3cam.jpg", "custom-putter/putt-a3-img-0475.jpg", "custom-putter/putt-a3-img-0476.jpg", "custom-putter/putt-a3-img-0477.jpg", "custom-putter/putt-a3-img-0763.jpg",
+    ("section", "Face designs: band saw and fly cutter setups"), ("video", "putter-surfacing-1"), ("video", "putter-surfacing-2"), "custom-putter/putt-facing-setups-img-0778.jpg", "custom-putter/putt-facing-setups-img-0781.jpg",
+    "custom-putter/putt-surface-img-0408.jpg", "custom-putter/putt-surface-img-0418.jpg", "custom-putter/putt-surface-img-0419.jpg", "custom-putter/putt-surface-img-0422.jpg"])
 
 proj("personal-projects", "chess-pawn", "Chess Pawn", "2024", [
     "As an attempt to become more familiar with the CNC ProtoTRAK Lathe's in our lab, I built a pawn for a chess set. This required multiple attempts to get the surface finish I was hoping for and it turned out great!",
@@ -94,13 +89,13 @@ proj("personal-projects", "chess-pawn", "Chess Pawn", "2024", [
 
 proj("personal-projects", "coaster-project", "Coaster Project", "2024", [
     "For my first project on a CNC mill, I made a multi-layered coaster from HDPE on our HAAS CM-1. This involved CAD, CAM, and CNC operation!",
-], ["coaster/coaster-img-0733.jpg", "coaster/coaster-coastercad.jpg", "coaster/coaster-coastercam.jpg",
-    "coaster/coaster-img-0749.jpg", "coaster/coaster-img-0750.jpg"])
+],[("section", "Finished coaster"), "coaster/coaster-img-0733.jpg", "coaster/coaster-img-0749.jpg", "coaster/coaster-img-0750.jpg",
+    ("section", "CAD and CAM"), "coaster/coaster-coastercad.jpg", "coaster/coaster-coastercam.jpg"])
 
 proj("personal-projects", "stainless-business-cards", "Stainless Business Cards", "2024", [
     "As an attempt to stand out at career fairs, I made stainless steel business cards to hand out. I used a surface grinder on both sides and then used CerMark Laser Marking Aerosol and our laser cutter to mark the steel.",
-], ["business-cards/buis-card-img-0014.jpg", "business-cards/buis-card-buiscardcolinboth.jpg",
-    "business-cards/buis-card-img-0734.jpg", "business-cards/buis-card-img-0773.jpg", ("video", "business-card")])
+],[("section", "Finished cards"), "business-cards/buis-card-img-0014.jpg", "business-cards/buis-card-img-0734.jpg", "business-cards/buis-card-img-0773.jpg", ("video", "business-card"),
+    ("section", "Laser marking layout"), "business-cards/buis-card-buiscardcolinboth.jpg"])
 
 proj("personal-projects", "world-cup", "World Cup", "2024", [
     "Using a rotary roller attachment on a laser cutter, I engraved a glass with the flags of the 4 countries I have lived in. A fun challenge in this project was mapping the flags in CorelDRAW so they would be straight on the shrinking cylinder.",
@@ -120,8 +115,8 @@ proj("epic-projects", "cold-saw-maintenance", "Cold Saw Maintenance", "2024", [
 
 proj("epic-projects", "blow-gun-hooks", "Blow Gun Hooks", "2025", [
     "After training someone on a manual mill during work, I realized that I needed to solve the problem of hooking our blow guns on the edge of the worktable. To solve this I designed, reviewed with my manager, and implemented these hooks on every manual mill in our lab. I used a water jet to cut the material and deburred all the pieces to ensure safety for the users in our space.",
-], ["blow-gun-hooks/air-holder-img-0004.jpg", "blow-gun-hooks/air-holder-cad-photo.jpg", "blow-gun-hooks/air-holder-protolayout.jpg",
-    "blow-gun-hooks/air-holder-protomake.jpg", "blow-gun-hooks/air-holder-img-0732.jpg", "blow-gun-hooks/air-holder-img-0003.jpg"])
+],[("section", "Installed hooks"), "blow-gun-hooks/air-holder-img-0004.jpg", "blow-gun-hooks/air-holder-img-0003.jpg",
+    ("section", "Design and water jet cutting"), "blow-gun-hooks/air-holder-cad-photo.jpg", "blow-gun-hooks/air-holder-protolayout.jpg", "blow-gun-hooks/air-holder-protomake.jpg", "blow-gun-hooks/air-holder-img-0732.jpg"])
 
 proj("epic-projects", "wire-edm-manual", "Wire EDM Manual", "Ongoing", [
     "The most expensive machine we have at EPIC is the least used. This is because a wire EDM is more intimidating than a lot of our other machines, and it is not commonly used in school projects. I took on a project at work to try and make it less intimidating by creating a manual for making a circular cut and line cut. This project is still in progress but you can see the first draft of the manual below... more coming soon!",
@@ -135,15 +130,16 @@ proj("university-projects", "tic-tac-toe-35-dof", "Tic-Tac-Toe (3.5 DOF)", "2026
     "For our final project in Electromechanical Design, we were tasked with creating a 3.5 degree of freedom system and chose to create a tic-tac-toe game.",
     "We started by designing, building, and iterating our first linear slide to make sure that we had a good starting point. Then while designing and building the remaining x and y linear slides we also planned out our board. From there we laser cut the game board out of 1/8th and 1/4th MDF, attaching it all with wood glue. Then we used the water jet and surface grinded the game pieces from 1018 steel. We chose these materials because MDF was supplied to us, and there was 1018 scrap in the machine shop we could use with our magnet. All of the brackets and the rack and pinion system were all designed in SolidWorks and 3D printed at EPIC (our machine shop).",
     "We used Arduino IDE with a MKS Base 1.0 board and an electromagnet as an end effector to pick up, hold, and then drop the game pieces.",
-], ["tic-tac-toe/ttt-final.jpg", ("video", "ttt-final-top"), "tic-tac-toe/ttt-top.jpg", ("video", "ttt-final-iso"),
-    ("video", "ttt-linear-slide"), ("video", "ttt-x-slide"), ("video", "ttt-xy-slides")])
+],[("section", "Final game"), ("video", "ttt-final-top"), ("video", "ttt-final-iso"), "tic-tac-toe/ttt-final.jpg", "tic-tac-toe/ttt-top.jpg",
+    ("section", "Linear slide development"), ("video", "ttt-linear-slide"), ("video", "ttt-x-slide"), ("video", "ttt-xy-slides")])
 
 proj("university-projects", "jerk-control-cart", "Motor Speed Control Cart", "2026", [
     "For our first group project in Electromechanical Design, we designed and built a motorized cart capable of balancing a vertical bar while accelerating. The project had two phases: a SolidWorks Motion Analysis simulation to determine system constraints, followed by physical fabrication and closed-loop motor control implementation.",
     "We started with a multi-body dynamic model in SolidWorks to find the maximum acceleration before the bar would tip, which we calculated to be approximately 32 in/s². We also used the simulation to optimize wheel diameter, settling on 4 inches. From there we laser cut the base plate, 3D printed the wheels and axle mounts at EPIC, and wrapped the wheels in a rubber belt. Once assembled, we wrote and debugged the motor control code over several days of testing.",
     "Our first version showed significant bar wobble, which we traced to imperfections in the rubber belt causing uneven wheel rotation. We redesigned the wheels, rebuilt the cart without the belt, and re-optimized the code for the new configuration, resulting in a clean, stable run.",
-], ["balance-cart/balance-cart-img-0842.jpg", ("video", "cart-sim"), "balance-cart/balance-cart-img-0821.jpg",
-    ("video", "cart-v1"), "balance-cart/balance-cart-img-0841.jpg", ("video", "cart-final")])
+],[("section", "Final run"), ("video", "cart-final"), "balance-cart/balance-cart-img-0842.jpg",
+    ("section", "SolidWorks motion simulation"), ("video", "cart-sim"),
+    ("section", "Build and testing"), ("video", "cart-v1"), "balance-cart/balance-cart-img-0821.jpg", "balance-cart/balance-cart-img-0841.jpg"])
 
 proj("university-projects", "me-358-lab-project", "ME 358 Lab Project", "2025", [
     "This was a project for ME 358: Manufacturing Processes. Over the course of the semester we built this project in our lab sections using many different machines and processes. This included using the CNC mill and lathe, manual mill and lathe, injection molder, laser cutter and drill press.",
@@ -151,16 +147,15 @@ proj("university-projects", "me-358-lab-project", "ME 358 Lab Project", "2025", 
 
 proj("university-projects", "project-title-6", "The Hand Scrubber", "2025", [
     "This project developed a countertop assistive hand-washing device using a motorized brush, IR sensors, a drying fan, and a water collection system housed in an acrylic enclosure. Testing showed strong performance in usability, reliability, portability, cost, and manufacturability, with 70% hygiene effectiveness; the only missed metric was the scrap-rate cost target.",
-], ["hand-scrubber/210-img-0318.jpg", "hand-scrubber/210-handscrubber.jpg", "hand-scrubber/210-img-0319.jpg",
-    "hand-scrubber/210-img-0320.jpg", "hand-scrubber/210-img-0321.jpg", "hand-scrubber/210-screenshot-2025-04-25-at-11-40-59-am.jpg",
-    "hand-scrubber/210-motormountcad.jpg", "hand-scrubber/210-fanmountcad.jpg", "hand-scrubber/210-sidescorell.jpg",
-    "hand-scrubber/210-front-backcorell.jpg", "hand-scrubber/210-img-0314.jpg", "hand-scrubber/210-img-0315.jpg"])
+],[("section", "Final device"), "hand-scrubber/210-img-0318.jpg", "hand-scrubber/210-img-0319.jpg", "hand-scrubber/210-img-0320.jpg", "hand-scrubber/210-handscrubber.jpg",
+    ("section", "Electronics and assembly"), "hand-scrubber/210-screenshot-2025-04-25-at-11-40-59-am.jpg", "hand-scrubber/210-img-0321.jpg", "hand-scrubber/210-img-0322.jpg", "hand-scrubber/210-img-0314.jpg", "hand-scrubber/210-img-0315.jpg",
+    ("section", "CAD and laser-cut layouts"), "hand-scrubber/210-motormountcad.jpg", "hand-scrubber/210-fanmountcad.jpg", "hand-scrubber/210-sidescorell.jpg", "hand-scrubber/210-front-backcorell.jpg"])
 
 proj("university-projects", "project-title-1", "Temperature Sensor", "2024", [
     "I created a Room Temperature Monitor that you can place on a wall or desk that when turned on will measure the room’s temperature and if the temperature goes out of the range of 70° F to 75° F then it will set off an alarm and a flashing red light to alert you that it is not the ideal temperature in that room. I used an Arduino powered by a 9 volt battery, and a temperature sensor that sends input to the Arduino. Then the Arduino sends the temperature to the display on a LCD screen so you can read the temperature. Additionally the Arduino will set off the alarm system described earlier. The project was successful with a couple uncontrollable (to an extent) imperfections such as the temperature sensor not perfectly indicating the temperature, and the size or weight of the contraption not being ideal.",
     "This project gave me an opportunity to progress my CAD (Onshape), TinkerCad and Arduino IDE skills, along with many other simple physical engineering practices.",
-], ["temp-sensor/temp-img_0578.jpg", "temp-sensor/temp-img_0579.jpg", "temp-sensor/temp-img_0545.jpg", "temp-sensor/temp-img_0546.jpg",
-    "temp-sensor/temp-img_0575.jpg", "temp-sensor/temp-img_0576.jpg"], doc=("assets/docs/temperature-sensor-report.pdf", "Read the final report (PDF)"))
+],[("section", "The monitor"), "temp-sensor/temp-img_0578.jpg", "temp-sensor/temp-img_0579.jpg", "temp-sensor/temp-img_0575.jpg", "temp-sensor/temp-img_0576.jpg",
+    ("section", "Building and wiring"), "temp-sensor/temp-img_0545.jpg", "temp-sensor/temp-img_0546.jpg"], doc=("assets/docs/temperature-sensor-report.pdf", "Read the final report (PDF)"))
 
 proj("university-projects", "project-title-5", "MATLAB Regression Learner Project", "2023", [
     "The problem that I am trying to address is what Ngozi Okidegbe looked at in her research at Boston University. I am looking at how race plays a factor in machine learning making an inherently racist algorithm when applied to mass data from Los Angeles’ crime reports since 2020. This will help the government in their policies about the courts using machine learning and algorithms in their courts to make ‘more informed’ decisions. So I will not be running an algorithm to help people, but rather an algorithm to show how it can easily emphasize things like discrimination within a system.",
