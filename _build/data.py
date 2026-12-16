@@ -10,7 +10,7 @@ SITE = {
     "email": "colin.obyrne77@gmail.com",
     "phone": "(925) 330-8207",
     "phone_href": "+19253308207",
-    "linkedin": "",  # paste your LinkedIn URL here to show it
+    "linkedin": "https://www.linkedin.com/in/bcobyrne/",
     "resume": "https://www.bcobyrne.com/_files/ugd/a7bc8e_2f6b43db9f7b4c33862fad88e39bcd86.pdf",
     "domain": "www.bcobyrne.com",
 }
@@ -66,8 +66,8 @@ CATEGORIES = [
 # media: "folder/file.jpg" = local image, ("video", "name") = local video, ("wix", id) = still on Wix,
 # ("wixvideo", id, poster_id) = video still on Wix
 P = []
-def proj(cat, slug, title, year, text, media):
-    P.append({"cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media})
+def proj(cat, slug, title, year, text, media, doc=None):
+    P.append({"cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media, "doc": doc})
 
 proj("personal-projects", "custom-putter", "Custom Putter", "Ongoing", [
     "As someone who loves golf and machining, there was a gigantic attraction to building my own putter head. This is an ongoing project that I have been working on, taking my time with each step in the process.",
@@ -135,9 +135,8 @@ proj("university-projects", "tic-tac-toe-35-dof", "Tic-Tac-Toe (3.5 DOF)", "2026
     "For our final project in Electromechanical Design, we were tasked with creating a 3.5 degree of freedom system and chose to create a tic-tac-toe game.",
     "We started by designing, building, and iterating our first linear slide to make sure that we had a good starting point. Then while designing and building the remaining x and y linear slides we also planned out our board. From there we laser cut the game board out of 1/8th and 1/4th MDF, attaching it all with wood glue. Then we used the water jet and surface grinded the game pieces from 1018 steel. We chose these materials because MDF was supplied to us, and there was 1018 scrap in the machine shop we could use with our magnet. All of the brackets and the rack and pinion system were all designed in SolidWorks and 3D printed at EPIC (our machine shop).",
     "We used Arduino IDE with a MKS Base 1.0 board and an electromagnet as an end effector to pick up, hold, and then drop the game pieces.",
-], [("wix", "a7bc8e_12edf003a2e14b198909376de4086dc1~mv2.jpeg"), ("wix", "a7bc8e_b2e212e5dadc45e1907e6803f68a0de0~mv2.jpeg"),
-    ("wixvideo", "a7bc8e_3062f6aaeb744a87a9516daa25105e73", "a7bc8e_3062f6aaeb744a87a9516daa25105e73f000.jpg"),
-    ("wixvideo", "a7bc8e_f98e5ead7cbd4adc9715ec3f098d90af", "a7bc8e_f98e5ead7cbd4adc9715ec3f098d90aff000.jpg")])
+], ["tic-tac-toe/ttt-final.jpg", ("video", "ttt-final-top"), "tic-tac-toe/ttt-top.jpg", ("video", "ttt-final-iso"),
+    ("video", "ttt-linear-slide"), ("video", "ttt-x-slide"), ("video", "ttt-xy-slides")])
 
 proj("university-projects", "jerk-control-cart", "Motor Speed Control Cart", "2026", [
     "For our first group project in Electromechanical Design, we designed and built a motorized cart capable of balancing a vertical bar while accelerating. The project had two phases: a SolidWorks Motion Analysis simulation to determine system constraints, followed by physical fabrication and closed-loop motor control implementation.",
@@ -160,18 +159,13 @@ proj("university-projects", "project-title-6", "The Hand Scrubber", "2025", [
 proj("university-projects", "project-title-1", "Temperature Sensor", "2024", [
     "I created a Room Temperature Monitor that you can place on a wall or desk that when turned on will measure the room’s temperature and if the temperature goes out of the range of 70° F to 75° F then it will set off an alarm and a flashing red light to alert you that it is not the ideal temperature in that room. I used an Arduino powered by a 9 volt battery, and a temperature sensor that sends input to the Arduino. Then the Arduino sends the temperature to the display on a LCD screen so you can read the temperature. Additionally the Arduino will set off the alarm system described earlier. The project was successful with a couple uncontrollable (to an extent) imperfections such as the temperature sensor not perfectly indicating the temperature, and the size or weight of the contraption not being ideal.",
     "This project gave me an opportunity to progress my CAD (Onshape), TinkerCad and Arduino IDE skills, along with many other simple physical engineering practices.",
-], [("wix", "c95b58_284d1e50f21b457a89a896e2e46c0201~mv2.jpg"), ("wix", "c95b58_968031a2222044898b34702c34d8b8ce~mv2.jpg")])
+], ["temp-sensor/temp-img_0578.jpg", "temp-sensor/temp-img_0579.jpg", "temp-sensor/temp-img_0545.jpg", "temp-sensor/temp-img_0546.jpg",
+    "temp-sensor/temp-img_0575.jpg", "temp-sensor/temp-img_0576.jpg"], doc=("assets/docs/temperature-sensor-report.pdf", "Read the final report (PDF)"))
 
 proj("university-projects", "project-title-5", "MATLAB Regression Learner Project", "2023", [
     "The problem that I am trying to address is what Ngozi Okidegbe looked at in her research at Boston University. I am looking at how race plays a factor in machine learning making an inherently racist algorithm when applied to mass data from Los Angeles’ crime reports since 2020. This will help the government in their policies about the courts using machine learning and algorithms in their courts to make ‘more informed’ decisions. So I will not be running an algorithm to help people, but rather an algorithm to show how it can easily emphasize things like discrimination within a system.",
-], [("wix", "a7bc8e_781658c31eae4f5e808ef95c534354a7~mv2.png"), ("wix", "c95b58_efb8aa8a02d04798a3c5dd106f858192~mv2.png"),
-    ("wix", "c95b58_45045c08576a4ad2b93b3507311a92be~mv2.png"), ("wix", "c95b58_4958804882184e7ca4bff98e1a5b5a71~mv2.png"),
-    ("wix", "c95b58_fd225477cbd742ae8f8410dce49c8053~mv2.png"), ("wix", "c95b58_c54efe4239e34fefa4d20cc3adff986b~mv2.png")])
-
-proj("university-projects", "project-title-3", "Python Data Analysis Project", "2023", [
-    "This project explores whether people in concentrated cities in Washington tend towards electric cars more than rural areas. It was the final project of an introductory Python class.",
-], [("wix", "c95b58_c040dd373ea9482fbbc461ffb71e7804~mv2.png"), ("wix", "c95b58_d191bfdb3b4a48e2934e0376c20f5a63~mv2.png"),
-    ("wix", "c95b58_2ab663a46e354f74adc82cd5917e7918~mv2.png"), ("wix", "c95b58_7c325ba4e4b24c42b7fe4c517ba5e900~mv2.png")])
+], ["matlab/page-1.jpg", "matlab/page-2.jpg", "matlab/page-3.jpg", "matlab/page-4.jpg", "matlab/page-5.jpg", "matlab/page-6.jpg"],
+    doc=("assets/docs/matlab-regression-report.pdf", "Read the full deliverable (PDF)"))
 
 proj("high-school-projects", "project-title-4", "The Can Smasher", "2023", [
     "In my senior year I partnered with a friend in my class to create a machine that you can attach to the top of recycling bins to increase the efficiency of recycling.",

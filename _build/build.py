@@ -180,6 +180,7 @@ def project(p, prev, nxt):
 <a class="back mono" href="{pre}portfolio-collections/{p['cat']}/">← {e(CATNAME[p['cat']])}</a>
 <div class="phead"><h1>{e(p['title'])}</h1><span class="yr mono">{e(p['year'])}</span></div>
 <div class="prose narrow">{''.join(f'<p>{e(x)}</p>' for x in p['text'])}</div>
+{f'<a class="btn ghost doc" href="{pre}{p["doc"][0]}" target="_blank" rel="noopener">{e(p["doc"][1])}</a>' if p.get("doc") else ''}
 <div class="gallery">{gal}</div>
 <nav class="pnav">{link(prev, '← Previous')}{link(nxt, 'Next →')}</nav>
 </div></article>"""
