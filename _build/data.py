@@ -66,8 +66,9 @@ CATEGORIES = [
 # media: "folder/file.jpg" = local image, ("video", "name") = local video, ("wix", id) = still on Wix,
 # ("wixvideo", id, poster_id) = video still on Wix
 P = []
-def proj(cat, slug, title, year, text, media, doc=None):
-    P.append({"cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media, "doc": doc})
+def proj(cat, slug, title, year, text, media, doc=None, stats=None, sub=None, featured=False):
+    P.append({"cat": cat, "slug": slug, "title": title, "year": year, "text": text, "media": media, "doc": doc,
+              "stats": stats, "sub": sub, "featured": featured})
 
 proj("personal-projects", "custom-putter", "Custom Putter", "Ongoing", [
     "As someone who loves golf and machining, there was a gigantic attraction to building my own putter head. This is an ongoing project that I have been working on, taking my time with each step in the process.",
@@ -126,6 +127,37 @@ proj("epic-projects", "vinyl-numbering-on-haass", "Vinyl Numbering on HAAS's", "
     "We have 5 HAAS CNC Mills in our lab. To help distinguish them, I was tasked with using our vinyl cutter to number them.",
 ], ["vinyl/vinyl-img-0737.jpg", "vinyl/vinyl-img-0735.jpg", "vinyl/vinyl-img-0736.jpg"])
 
+proj("university-projects", "me-345-teeganizer", "Teeganizer: Automated Manufacturing Cell", "2026", [
+    "For ME 345: Automation & Manufacturing Methods, our team of six designed a product and then manufactured and assembled it fully automatically on BU's Automated Device Manufacturing Lab (ADML) line: two Haas CNC mills, three robot arms, a conveyor with AGVs, and an assembly vise, all orchestrated through BUMES scripts.",
+    "Our product is the Teeganizer, a pocket golf tee holder: a machined HDPE body with two tee slots, a finger groove and a string hole, and a clear polycarbonate lid that snaps onto three pins. Every feature was driven by the line: both parts share the 1.5 x 3 in. stock footprint so they can be clamped flat and machined from the top in a single setup, and the robot only has to lower the lid straight down onto the pins.",
+    "The hardest problem was tolerance. Four robot placements at ±0.009 in. stack up to about 0.018 in. (RSS) of misalignment, but a pin clearance large enough to absorb that lets the lid fall out. We kept a tight 0.010 in. clearance for retention and added 0.02 in. chamfers on both the pin tops and the hole edges, giving 0.04 in. of radial lead-in so an off-center lid gets guided onto the pins.",
+    "On the line, two mills each machine complete sets in parallel (body then lid), AGVs carry the parts to a third robot that presses the lids on, and empty pallets are routed back for reuse. We built CAM for both parts in Fusion, wrote the CIM scripts with pseudo-resource signals to coordinate four scripts sharing one assembly robot, then built CIM tables, routing diagrams, WIP/scheduling tables, and a cost model from the exported run data.",
+    "The final run produced four Teeganizers with 100% assembly and functional yield (7 of 7 lids seated across all tests). We identified exactly where throughput was lost versus the theoretical maximum and how to recover it by running parallel operations and alternating machining order between the mills.",
+], [("section", "The product"), ("img", "me345/final-parts.jpg", "Final machined body and clear lid"), ("img", "me345/in-use.jpg", "Teeganizer holding tees of different lengths"),
+    ("img", "me345/lid-fit.jpg", "Snap fit holds with the holder upside down"), ("img", "me345/on-pallets.jpg", "Parts on their AGV pallets"),
+    ("section", "Automated production run"), ("video", "teeganizer-run"), ("img", "me345/adml-layout.jpg", "ADML layout and order of operations for both lines"),
+    ("section", "Design for automated assembly"), ("img", "me345/assembly-cad.jpg", "Final assembly: HDPE body and polycarbonate lid"), ("img", "me345/body-annotated.jpg", "Body: pins, slots, finger groove, string hole"),
+    ("img", "me345/lid-annotated.jpg", "Lid: chamfered pin holes"), ("img", "me345/design-1-sliding-lid.jpg", "Design 1: sliding lid, dropped because the thin lid could not be clamped"),
+    ("section", "CAM and machining"), ("video", "teeganizer-body-cam"), ("video", "teeganizer-lid-cam"),
+    ("img", "me345/cam-body-01.jpg", "Body 1: face pin tops"), ("img", "me345/cam-body-02.jpg", "Body 2: rough around pins"), ("img", "me345/cam-body-03.jpg", "Body 3: rough around pins"),
+    ("img", "me345/cam-body-04.jpg", "Body 4: contour pins"), ("img", "me345/cam-body-05.jpg", "Body 5: pocket finger groove"), ("img", "me345/cam-body-06.jpg", "Body 6: finish groove"),
+    ("img", "me345/cam-body-07.jpg", "Body 7: rough tee slots (1/4 in.)"), ("img", "me345/cam-body-08.jpg", "Body 8: finish slots"), ("img", "me345/cam-body-09.jpg", "Body 9: drill string hole"),
+    ("img", "me345/cam-body-10.jpg", "Body 10: chamfer"), ("img", "me345/cam-lid-bore.jpg", "Lid 1: bore holes"), ("img", "me345/cam-lid-chamfer.jpg", "Lid 2: chamfer holes"),
+    ("section", "CIM control and scheduling"), ("img", "me345/routing-cayenne.jpg", "Routing diagram, Cayenne line"), ("img", "me345/routing-paprika.jpg", "Routing diagram, Paprika line"),
+    ("img", "me345/cim-cayenne.jpg", "CIM table, Cayenne line"), ("img", "me345/cim-edie.jpg", "CIM table, Paprika line")],
+    doc=("assets/docs/teeganizer-final-report.pdf", "Read the full final report (PDF)"),
+    stats=[("100%", "assembly and functional yield"), ("26.6 / hr", "theoretical max throughput"), ("$4.23", "manufacturing cost per unit"), ("46.6%", "manufacturing cycle effectiveness")],
+    sub="ME 345 · Team of 6 · Design, CAM, robotics, CIM, scheduling", featured=True)
+
+proj("university-projects", "me-460-senior-design", "Senior Design: Optimizing Putter Heads", "Ongoing", [
+    "My senior design capstone (ME 460) brings my custom putter work into a controlled experiment: how do putter face material and face milling geometry change how the ball comes off the face?",
+    "Before building anything, we are modeling the putting system analytically: the stroke as a pendulum to get impact velocity from release angle, the collision through conservation of momentum and coefficient of restitution, and the ball's transition from skidding to pure rolling through friction. Those models give predictions for launch velocity, energy transfer, and skid distance.",
+    "To test them, we are building a pendulum putting rig: a rigid arm on low-friction bearings, mounted on an 80/20 and plywood frame, with a putter head body that accepts interchangeable CNC-machined face inserts in aluminum and stainless steel at three milling levels (smooth, shallow, deep). A fixed release stop makes every stroke repeatable, and the face strikes the ball at the bottom of the arc.",
+    "Ball speed will be measured from 240 fps slow-motion video, skid distance from a dry-erase mark on the ball, and total roll to the resting point, so we can compare the measured trends against the model's predictions. This project is in progress; more coming as we build and test.",
+], [("section", "Manufacturing drawings"), "me460/drawing-2.jpg", "me460/drawing-9.jpg", "me460/drawing-7.jpg", "me460/drawing-8.jpg",
+    "me460/drawing-4.jpg", "me460/drawing-5.jpg", "me460/drawing-6.jpg", "me460/drawing-3.jpg", "me460/drawing-1.jpg"],
+    sub="ME 460 Capstone · Analysis, rig design, CNC face inserts")
+
 proj("university-projects", "tic-tac-toe-35-dof", "Tic-Tac-Toe (3.5 DOF)", "2026", [
     "For our final project in Electromechanical Design, we were tasked with creating a 3.5 degree of freedom system and chose to create a tic-tac-toe game.",
     "We started by designing, building, and iterating our first linear slide to make sure that we had a good starting point. Then while designing and building the remaining x and y linear slides we also planned out our board. From there we laser cut the game board out of 1/8th and 1/4th MDF, attaching it all with wood glue. Then we used the water jet and surface grinded the game pieces from 1018 steel. We chose these materials because MDF was supplied to us, and there was 1018 scrap in the machine shop we could use with our magnet. All of the brackets and the rack and pinion system were all designed in SolidWorks and 3D printed at EPIC (our machine shop).",
@@ -154,8 +186,8 @@ proj("university-projects", "project-title-6", "The Hand Scrubber", "2025", [
 proj("university-projects", "project-title-1", "Temperature Sensor", "2024", [
     "I created a Room Temperature Monitor that you can place on a wall or desk that when turned on will measure the room’s temperature and if the temperature goes out of the range of 70° F to 75° F then it will set off an alarm and a flashing red light to alert you that it is not the ideal temperature in that room. I used an Arduino powered by a 9 volt battery, and a temperature sensor that sends input to the Arduino. Then the Arduino sends the temperature to the display on a LCD screen so you can read the temperature. Additionally the Arduino will set off the alarm system described earlier. The project was successful with a couple uncontrollable (to an extent) imperfections such as the temperature sensor not perfectly indicating the temperature, and the size or weight of the contraption not being ideal.",
     "This project gave me an opportunity to progress my CAD (Onshape), TinkerCad and Arduino IDE skills, along with many other simple physical engineering practices.",
-],[("section", "The monitor"), "temp-sensor/temp-img_0578.jpg", "temp-sensor/temp-img_0579.jpg", "temp-sensor/temp-img_0575.jpg", "temp-sensor/temp-img_0576.jpg",
-    ("section", "Building and wiring"), "temp-sensor/temp-img_0545.jpg", "temp-sensor/temp-img_0546.jpg"], doc=("assets/docs/temperature-sensor-report.pdf", "Read the final report (PDF)"))
+],[("section", "The monitor"), "temp-sensor/temp-img_0575.jpg", "temp-sensor/temp-img_0545.jpg",
+    ("section", "Wiring and assembly"), "temp-sensor/temp-img_0576.jpg", "temp-sensor/temp-img_0546.jpg", "temp-sensor/temp-img_0578.jpg", "temp-sensor/temp-img_0579.jpg"], doc=("assets/docs/temperature-sensor-report.pdf", "Read the final report (PDF)"))
 
 proj("university-projects", "project-title-5", "MATLAB Regression Learner Project", "2023", [
     "The problem that I am trying to address is what Ngozi Okidegbe looked at in her research at Boston University. I am looking at how race plays a factor in machine learning making an inherently racist algorithm when applied to mass data from Los Angeles’ crime reports since 2020. This will help the government in their policies about the courts using machine learning and algorithms in their courts to make ‘more informed’ decisions. So I will not be running an algorithm to help people, but rather an algorithm to show how it can easily emphasize things like discrimination within a system.",

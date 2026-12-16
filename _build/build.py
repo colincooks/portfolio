@@ -8,15 +8,21 @@ e = html.escape
 CATNAME = {c[0]: c[1] for c in CATEGORIES}
 
 
-FLAT = ("cad", "cam", "corell", "screenshot", "page-", "manual", "layout", "make", "photo.jpg", "handscrubber", "page-0001")
+FLAT = ("drawing", "annotated", "routing", "cim-", "layout", "cad", "cam", "corell", "screenshot", "page-", "manual", "layout", "make", "photo.jpg", "handscrubber", "page-0001")
 
 
 def img_tile(m, pre):
+    cap = ""
     if isinstance(m, str):
         u = f"{pre}assets/img/{m}"
+    elif m[0] == "img":
+        u, cap = f"{pre}assets/img/{m[1]}", m[2]
     else:
         u = WIX.format(m[1])
     fit = " fit" if any(k in u.lower() for k in FLAT) else ""
+    if cap:
+        return (f'<figure class="cap"><a class="tile{fit}" href="{u}" data-lb data-cap="{e(cap)}"><img src="{u}" loading="lazy" alt="{e(cap)}"></a>'
+                f'<figcaption>{e(cap)}</figcaption></figure>')
     return f'<a class="tile{fit}" href="{u}" data-lb><img src="{u}" loading="lazy" alt=""></a>'
 
 
@@ -62,6 +68,8 @@ def cover(p, pre):
             continue
         if isinstance(m, str):
             return f"{pre}assets/img/{m}"
+        if m[0] == "img":
+            return f"{pre}assets/img/{m[1]}"
         if m[0] == "wix":
             return WIX.format(m[1])
         if m[0] == "video":
@@ -113,10 +121,12 @@ def page(title, body, pre, desc=None, active=""):
 
 
 def card(p, pre):
-    return (f'<a class="card" data-cat="{p["cat"]}" href="{pre}portfolio-collections/{p["cat"]}/{p["slug"]}/">'
+    f = " feat" if p.get("featured") else ""
+    sub = f'<p class="csub">{e(p["sub"])}</p>' if p.get("sub") and f else ""
+    return (f'<a class="card{f}" data-cat="{p["cat"]}" href="{pre}portfolio-collections/{p["cat"]}/{p["slug"]}/">'
             f'<div class="thumb"><img src="{cover(p, pre)}" loading="lazy" alt=""></div>'
             f'<div class="meta"><span class="tag">{e(CATNAME[p["cat"]])}</span><span class="yr">{e(p["year"])}</span></div>'
-            f'<h3>{e(p["title"])}</h3></a>')
+            f'<h3>{e(p["title"])}</h3>{sub}</a>')
 
 
 def write(rel, content):
@@ -135,7 +145,7 @@ def home():
                   for a, b, c in EDUCATION)
     chips = '<button class="chip on" data-f="all">All</button>' + "".join(
         f'<button class="chip" data-f="{k}">{e(n)}</button>' for k, n, _ in CATEGORIES)
-    cards = "".join(card(p, pre) for p in PROJECTS)
+    cards = "".join(card(p, pre) for p in sorted(PROJECTS, key=lambda q: (not q.get("featured"), q["slug"] != "me-460-senior-design")))
     strip = lambda L: "".join(f'<a href="assets/img/{x}" data-lb="{i}"><img src="assets/img/{x}" loading="lazy" alt=""></a>'
                               for i, x in enumerate(L))
     body = f"""
@@ -197,7 +207,7 @@ def category(cat, name, blurb):
     body = f"""<section class="sec pagehead"><div class="wrap">
 <a class="back mono" href="{pre}index.html#projects">← All projects</a>
 <h1>{e(name)}</h1><p class="lead">{e(blurb)}</p>
-<div class="grid">{''.join(card(p, pre) for p in ps)}</div></div></section>"""
+<div class="grid">{''.join(card(p, pre) for p in sorted(ps, key=lambda q: (not q.get("featured"), q["slug"] != "me-460-senior-design")))}</div></div></section>"""
     write(f"portfolio-collections/{cat}/index.html", page(name, body, pre, blurb))
 
 
@@ -212,6 +222,8 @@ def project(p, prev, nxt):
     body = f"""<article class="sec pagehead"><div class="wrap">
 <a class="back mono" href="{pre}portfolio-collections/{p['cat']}/">← {e(CATNAME[p['cat']])}</a>
 <div class="phead"><h1>{e(p['title'])}</h1><span class="yr mono">{e(p['year'])}</span></div>
+{f'<p class="psub mono">{e(p["sub"])}</p>' if p.get("sub") else ''}
+{('<div class="stats">' + ''.join(f'<div class="stat"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in p["stats"]) + '</div>') if p.get("stats") else ''}
 <div class="prose narrow">{''.join(f'<p>{e(x)}</p>' for x in p['text'])}</div>
 {f'<a class="btn ghost doc" href="{pre}{p["doc"][0]}" target="_blank" rel="noopener">{e(p["doc"][1])}</a>' if p.get("doc") else ''}
 {gal}
