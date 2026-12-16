@@ -76,7 +76,7 @@ proj("personal-projects", "custom-putter", "Custom Putter", "Ongoing", [
     "Now I am working on different face designs, chopping the base with a band saw and using custom fly cutter setups on an angled vice. You can see my first iteration below.",
     "I can't wait to weld on the hosel and test out my self made putter once the snow melts!",
 ],[
-    ("section", "Where it stands"), "custom-putter/putt-a3-img-0764.jpg", "custom-putter/putt-face-img-0791.jpg", "custom-putter/putt-face-img-0795.jpg", "custom-putter/putt-surface-img-0762.jpg",
+    ("section", "Where it stands"), "custom-putter/putt-cover-front-iso.jpg", "custom-putter/putt-a3-img-0764.jpg", "custom-putter/putt-face-img-0791.jpg", "custom-putter/putt-face-img-0795.jpg", "custom-putter/putt-surface-img-0762.jpg",
     ("section", "Design: CAD and 3D-printed prototypes"), "custom-putter/putt-a1-putta1cad.jpg", "custom-putter/putt-a1-putta1smallcadfront.jpg", "custom-putter/putt-a1-putta1smallcadback.jpg", "custom-putter/putt-a1-img-0755.jpg", "custom-putter/putt-a1-img-0759.jpg",
     ("section", "CAM version 1"), "custom-putter/putt-a1-putterv1cam.jpg", "custom-putter/putt-a1-img-4313.jpg", "custom-putter/putt-a1-img-0374.jpg", "custom-putter/putt-a1-img-0757.jpg", "custom-putter/putt-a1-img-0758.jpg",
     ("section", "CAM version 2"), "custom-putter/putt-a2-putterv2cam.jpg", "custom-putter/putt-a2-img-0416.jpg", "custom-putter/putt-a2-img-0417.jpg", "custom-putter/putt-a2-img-0760.jpg", "custom-putter/putt-a2-img-0761.jpg",
@@ -163,16 +163,16 @@ proj("university-projects", "tic-tac-toe-35-dof", "Tic-Tac-Toe (3.5 DOF)", "2026
     "For our final project in Electromechanical Design, we were tasked with creating a 3.5 degree of freedom system and chose to create a tic-tac-toe game.",
     "We started by designing, building, and iterating our first linear slide to make sure that we had a good starting point. Then while designing and building the remaining x and y linear slides we also planned out our board. From there we laser cut the game board out of 1/8th and 1/4th MDF, attaching it all with wood glue. Then we used the water jet and surface grinded the game pieces from 1018 steel. We chose these materials because MDF was supplied to us, and there was 1018 scrap in the machine shop we could use with our magnet. All of the brackets and the rack and pinion system were all designed in SolidWorks and 3D printed at EPIC (our machine shop).",
     "We used Arduino IDE with a MKS Base 1.0 board and an electromagnet as an end effector to pick up, hold, and then drop the game pieces.",
-],[("section", "Final game"), ("video", "ttt-final-top"), ("video", "ttt-final-iso"), "tic-tac-toe/ttt-final.jpg", "tic-tac-toe/ttt-top.jpg",
+],[("section", "Final game"), "tic-tac-toe/ttt-final.jpg", "tic-tac-toe/ttt-top.jpg", ("video", "ttt-final-top"), ("video", "ttt-final-iso"),
     ("section", "Linear slide development"), ("video", "ttt-linear-slide"), ("video", "ttt-x-slide"), ("video", "ttt-xy-slides")])
 
 proj("university-projects", "jerk-control-cart", "Motor Speed Control Cart", "2026", [
     "For our first group project in Electromechanical Design, we designed and built a motorized cart capable of balancing a vertical bar while accelerating. The project had two phases: a SolidWorks Motion Analysis simulation to determine system constraints, followed by physical fabrication and closed-loop motor control implementation.",
     "We started with a multi-body dynamic model in SolidWorks to find the maximum acceleration before the bar would tip, which we calculated to be approximately 32 in/s². We also used the simulation to optimize wheel diameter, settling on 4 inches. From there we laser cut the base plate, 3D printed the wheels and axle mounts at EPIC, and wrapped the wheels in a rubber belt. Once assembled, we wrote and debugged the motor control code over several days of testing.",
     "Our first version showed significant bar wobble, which we traced to imperfections in the rubber belt causing uneven wheel rotation. We redesigned the wheels, rebuilt the cart without the belt, and re-optimized the code for the new configuration, resulting in a clean, stable run.",
-],[("section", "Final run"), ("video", "cart-final"), "balance-cart/balance-cart-img-0842.jpg",
+],[("section", "Final run"), "balance-cart/balance-cart-img-0821.jpg", ("video", "cart-final"), "balance-cart/balance-cart-img-0842.jpg",
     ("section", "SolidWorks motion simulation"), ("video", "cart-sim"),
-    ("section", "Build and testing"), ("video", "cart-v1"), "balance-cart/balance-cart-img-0821.jpg", "balance-cart/balance-cart-img-0841.jpg"])
+    ("section", "Build and testing"), ("video", "cart-v1"), "balance-cart/balance-cart-img-0841.jpg"])
 
 proj("university-projects", "me-358-lab-project", "ME 358 Lab Project", "2025", [
     "This was a project for ME 358: Manufacturing Processes. Over the course of the semester we built this project in our lab sections using many different machines and processes. This included using the CNC mill and lathe, manual mill and lathe, injection molder, laser cutter and drill press.",
