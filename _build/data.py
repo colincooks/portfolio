@@ -154,7 +154,8 @@ proj("university-projects", "me-460-senior-design", "Senior Design: Optimizing P
     "Before building anything, we are modeling the putting system analytically: the stroke as a pendulum to get impact velocity from release angle, the collision through conservation of momentum and coefficient of restitution, and the ball's transition from skidding to pure rolling through friction. Those models give predictions for launch velocity, energy transfer, and skid distance.",
     "To test them, we are building a pendulum putting rig: a rigid arm on low-friction bearings, mounted on an 80/20 and plywood frame, with a putter head body that accepts interchangeable CNC-machined face inserts in aluminum and stainless steel at three milling levels (smooth, shallow, deep). A fixed release stop makes every stroke repeatable, and the face strikes the ball at the bottom of the arc.",
     "Ball speed will be measured from 240 fps slow-motion video, skid distance from a dry-erase mark on the ball, and total roll to the resting point, so we can compare the measured trends against the model's predictions. This project is in progress; more coming as we build and test.",
-], [("section", "Manufacturing drawings"), "me460/drawing-2.jpg", "me460/drawing-9.jpg", "me460/drawing-7.jpg", "me460/drawing-8.jpg",
+], [("section", "Concept of operations simulation"), ("video", "me460-conops-sim"),
+    ("section", "Manufacturing drawings"), "me460/drawing-2.jpg", "me460/drawing-9.jpg", "me460/drawing-7.jpg", "me460/drawing-8.jpg",
     "me460/drawing-4.jpg", "me460/drawing-5.jpg", "me460/drawing-6.jpg", "me460/drawing-3.jpg", "me460/drawing-1.jpg"],
     sub="ME 460 Capstone · Analysis, rig design, CNC face inserts")
 
